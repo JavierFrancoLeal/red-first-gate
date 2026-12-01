@@ -1,0 +1,21 @@
+{
+  "name": "red-first-gate",
+  "displayName": "Red-First Gate",
+  "version": "1.0.0",
+  "description": "4IR Stage-0 deterministic non-vacuous oracle gate and Red-to-Green differential verifier for AI coding agents. Mechanically rejects vacuous green tests and broken test harnesses in milliseconds at zero LLM tokens.",
+  "author": {
+    "name": "Javier Franco",
+    "url": "https://github.com/JavierFrancoLeal"
+  },
+  "homepage": "https://github.com/JavierFrancoLeal/red-first-gate",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JavierFrancoLeal/red-first-gate.git"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run red-first-gate check-red on this new test file to prove it fails non-vacuously on HEAD before editing implementation code",
+    "Verify the Red-to-Green differential transition between the baseline commit and HEAD using red-first-gate",
+    "Audit this AI-generated test suite for vacuous assertions and unbound target symbols"
+  ]
+}

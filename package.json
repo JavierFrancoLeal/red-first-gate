@@ -1,0 +1,32 @@
+{
+  "name": "@franco/red-first-gate",
+  "version": "1.0.0",
+  "description": "4IR Deterministic Red-First Non-Vacuous Oracle Gate & Red-to-Green Differential Verifier for AI Synthesis Pipelines (Zero Dependencies, CLI + MCP Server)",
+  "type": "module",
+  "main": "./src/core.mjs",
+  "bin": {
+    "red-first-gate": "./src/cli.mjs",
+    "red-first-mcp": "./src/mcp-server.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "red-first",
+    "non-vacuous-testing",
+    "4ir-compiler-gate",
+    "ai-agents",
+    "mcp-server",
+    "agent-governance",
+    "deterministic-verification"
+  ],
+  "author": "Javier Franco <https://github.com/JavierFrancoLeal>",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JavierFrancoLeal/red-first-gate.git"
+  }
+}
