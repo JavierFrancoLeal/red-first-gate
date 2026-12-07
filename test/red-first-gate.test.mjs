@@ -170,3 +170,20 @@ test("4. Security hardening: blocks git option injection, missing refs, status:n
     fs.rmSync(outside, { recursive: true, force: true });
   }
 });
+
+test("Sandbox EPERM / infra errors MUST NEVER earn false PASS_RED_FIRST", () => {
+  const epermRun = classifyBaselineRun({
+    status: 1,
+    stderr: "Error: listen EPERM: operation not permitted 127.0.0.1\n  code: 'EPERM',\n  syscall: 'listen'",
+  });
+  assert.equal(epermRun.ok, false);
+  assert.equal(epermRun.verdict, "REJECT_BROKEN_HARNESS");
+  assert.match(epermRun.reason, /SANDBOX_INFRA_ERROR/);
+
+  const realAssertion = classifyBaselineRun({
+    status: 1,
+    stderr: "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\nfalse !== true",
+  });
+  assert.equal(realAssertion.ok, true);
+  assert.equal(realAssertion.verdict, "PASS_RED_FIRST");
+});
