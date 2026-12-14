@@ -24,15 +24,35 @@ When parallel AI workers receive prose instructions ("Worker A: implement featur
 
 ---
 
-## Field Benchmark (`Pont LSQ` Production Commits — `0 LLM Tokens`)
+## Support Matrix (Field-Verified Only)
 
-Verified against three real multi-agent commits in a production TypeScript/Expo sign-language engine:
+| Environment | Verification Tier | Notes |
+| :--- | :--- | :--- |
+| **Google Antigravity (Gemini)** | **Battle-Tested in Daily Production** | Native plugin (`plugin.json`) + `MCP stdio` + CLI (`check-red` / `red-to-green`). |
+| **OpenAI Codex CLI & DeepSeek Harness (DSH)** | **Battle-Tested in Daily Production** | Invoked in Stratum-0 pre-edit and pre-merge verification before cross-family audits. |
+| **Node.js `>= 18` CLI & Git Worktrees** | **Battle-Tested in Daily Production** | Zero external dependencies; verified on macOS and GitHub Actions CI (`npm test` `5/5` PASS). |
+| **Claude Code / Cursor (MCP)** | **Experimental / Untested in Live Production** | Standard stdio MCP server (`src/mcp-server.mjs`), not run daily by the maintainer. |
 
-| Real Commit Pair | Command | Verdict | CPU Time |
+---
+
+## Field Evidence (Real Bugs Caught & Measured Savings)
+
+Verified against three real multi-agent commits in a production TypeScript/Expo repository (`0` LLM tokens):
+
+| Real Commit Pair | Command Pattern | Verdict | CPU Time |
 | :--- | :--- | :--- | :---: |
-| **Parallel Swarm Original Test** (`67f4812` vs untouched `a07ebf5`) | `red-to-green --base a07ebf5 --head 67f4812` | **`REJECT_VACUOUS_GREEN`** *(caught 203-line vacuous suite instantly)* | **`477 ms`** |
-| **Hardened Non-Vacuous Oracle** (`a5e9103` vs untouched `a07ebf5`) | `red-to-green --base a07ebf5 --head a5e9103` | **`PASS_RED_TO_GREEN`** (`RED exit 1 -> GREEN exit 0`) | **`1119 ms`** |
-| **Inverted Dual-Brain Synthesis** (`edc100c` vs untouched `a5e9103`) | `red-to-green --base a5e9103 --head edc100c` | **`PASS_RED_TO_GREEN`** (`RED exit 1 -> GREEN exit 0`) | **`541 ms`** |
+| **Parallel Swarm Original Test** (`67f4812` vs untouched `a07ebf5`) | `red-to-green --base a07ebf5 --head 67f4812 --oracle <file> --cmd <test>` | **`REJECT_VACUOUS_GREEN`** *(caught 203-line vacuous suite instantly)* | **`477 ms`** |
+| **Hardened Non-Vacuous Oracle** (`a5e9103` vs untouched `a07ebf5`) | `red-to-green --base a07ebf5 --head a5e9103 --oracle <file> --cmd <test>` | **`PASS_RED_TO_GREEN`** (`RED exit 1 -> GREEN exit 0`) | **`1119 ms`** |
+| **Inverted Dual-Brain Synthesis** (`edc100c` vs untouched `a5e9103`) | `red-to-green --base a5e9103 --head edc100c --oracle <file> --cmd <test>` | **`PASS_RED_TO_GREEN`** (`RED exit 1 -> GREEN exit 0`) | **`541 ms`** |
+
+- **Hardening Catch (`315fe7f`):** Sandbox `EPERM` / permission errors during baseline execution are strictly classified as `REJECT_BROKEN_HARNESS` (never false-positive `PASS_RED_FIRST`), verified by `npm test` (`5/5` PASS).
+
+---
+
+## When to Use This Tool
+
+- **Use `red-first-gate` standalone** when you want a fast (`0.5–1.2 s`, `0` LLM tokens) Stage-0 proof that AI-authored tests actually bind to the target symbol and fail on the untouched baseline before editing code.
+- **Use [`agent-governor`](https://github.com/JavierFrancoLeal/agent-governor)** if you want `red-first-gate` unified with `casebook`, `forensic-contracts`, `governed-browser`, and the 3-brain coordinator (`agent-governor brain`).
 
 ---
 
